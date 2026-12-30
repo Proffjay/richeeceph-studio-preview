@@ -7,11 +7,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - run: |
-          mv -f richeeceph-studio-isolated-preview.html index.html
-          rm -f .github/workflows/rename.yml
+          cp -f richeeceph-studio-isolated-preview.html index.html
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -m "Replace index.html with corrected preview"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || git commit -m "Update index.html from latest preview"
           git push
