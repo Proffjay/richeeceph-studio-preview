@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en" data-theme="light"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="RicheeCeph Creative Studio. Websites, branding, social media, video, AI UGC, static advertising, content strategy and creative support. Prices in USD.">
@@ -20,13 +20,12 @@
  window.__BASE__=base||"/";
  var b=document.createElement("base");b.href=window.__BASE__;document.head.appendChild(b);
  try{history.scrollRestoration="manual";}catch(e){}
- /* Appearance: saved choice first, otherwise follow the device setting.
-    Runs before first paint so there is no flash of the wrong theme. */
+ /* Appearance: light mode is the default on a first visit, whatever the
+    device setting. Only a saved moon/sun choice overrides it, and that
+    choice is remembered. Runs before first paint, so no flash. */
  var theme=null;
  try{theme=window.localStorage.getItem("richeeceph-theme");}catch(e){}
- if(theme!=="dark"&&theme!=="light"){
-  theme=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";
- }
+ if(theme!=="dark"&&theme!=="light"){theme="light";}
  document.documentElement.setAttribute("data-theme",theme);
  document.documentElement.style.colorScheme=theme;
 })();
@@ -573,9 +572,28 @@ html[data-theme="dark"] .toast{background:#191a1d;color:#f5f2ea;border-color:#c6
 @media(prefers-reduced-motion:reduce){.themeBtn{transition:none}.themeBtn:hover{transform:none}}
 
 /* ===== professional feature layer ===== */
-.utilityBar{border-bottom:1px solid var(--line);background:var(--mist);font-size:13px}
-.utilityBar .wrap{display:flex;gap:10px;align-items:center;justify-content:flex-end;padding-top:7px;padding-bottom:7px;flex-wrap:wrap}
-.utilityBar select{width:auto;min-height:36px;padding:6px 30px 6px 10px;border-radius:999px;font-weight:800;font-size:13px}
+.footTools{display:grid;grid-template-columns:1.25fr 1fr 1fr 1.25fr;gap:34px;border-bottom:1px solid #34363a;padding-bottom:44px;margin-bottom:48px}
+.footTools h4{margin:0 0 15px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2)}
+.footTools p{color:#a9a69d;margin:10px 0 0;font-size:14px}
+.footTools label.f{color:#e9e6dd}
+.footTools select{background:#191a1d;color:#f5f2ea;border-color:#3d3e45}
+.footToolBtn{display:flex;width:100%;align-items:center;gap:10px;background:#191a1d;border:1.5px solid #3d3e45;color:#f5f2ea;border-radius:12px;padding:13px 15px;font-weight:800;min-height:50px;text-align:left;margin-bottom:14px}
+.footToolBtn:hover{border-color:var(--gold2);color:var(--gold2)}
+.footLinks a{display:block;color:#d8d5cd;padding:7px 0;min-height:38px;text-decoration:none;font-weight:700}
+.footLinks a:hover{color:var(--gold2)}
+.footTools .switchRow{margin:0 0 14px;color:#e9e6dd}
+.footTools .chip{background:transparent;color:#e9e6dd;border-color:#3d3e45;text-decoration:none;display:inline-block;margin:0 6px 8px 0}
+.footTools .chip:hover{border-color:var(--gold2);color:var(--gold2)}
+.chatMsg{white-space:pre-line}
+.chatActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.chatActions button,.chatActions a{border:1.5px solid var(--gold2);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 13px;font-weight:800;font-size:13.5px;text-decoration:none;min-height:38px;display:inline-flex;align-items:center}
+.chatActions button:hover,.chatActions a:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
+.chatScroll{max-height:340px;overflow:auto;padding-right:2px}
+.typingDots{display:inline-flex;gap:4px;vertical-align:middle;margin-left:6px}
+.typingDots i{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:pulseDot 1.1s ease-in-out infinite}
+.typingDots i:nth-child(2){animation-delay:.18s}.typingDots i:nth-child(3){animation-delay:.36s}
+@media(max-width:1020px){.footTools{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.footTools{grid-template-columns:1fr;gap:28px}.chatScroll{max-height:32vh}.chatPanel{right:12px}}
 .iconBtn{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);display:grid;place-items:center;font-weight:800;flex:0 0 auto}
 .iconBtn:hover{border-color:var(--gold2);color:var(--gold)}
 .toolGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -613,7 +631,7 @@ html[data-theme="dark"] .toast{background:#191a1d;color:#f5f2ea;border-color:#c6
 .floatStack{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:95;display:flex;flex-direction:column;gap:10px}
 .floatBtn{width:58px;height:58px;border-radius:50%;border:0;display:grid;place-items:center;color:#fff;box-shadow:0 16px 36px rgba(0,0,0,.28);font-weight:800;text-decoration:none}
 .floatBtn.wa{background:#1faa55}.floatBtn.chat{background:var(--ink);border:1.5px solid var(--gold2)}
-.chatPanel{position:fixed;right:18px;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:96;width:min(390px,calc(100vw - 28px));max-height:min(620px,calc(100vh - 120px));overflow:auto;background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:22px;box-shadow:0 28px 70px rgba(0,0,0,.3);padding:20px}
+.chatPanel{position:fixed;right:18px;bottom:calc(154px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:96;width:min(390px,calc(100vw - 28px));max-height:min(620px,calc(100vh - 186px));overflow:auto;background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:22px;box-shadow:0 28px 70px rgba(0,0,0,.3);padding:20px}
 .chatMsg{background:var(--mist);border-radius:14px;padding:12px 14px;margin:10px 0;line-height:1.55}.chatMsg.me{background:#f3e8d2;margin-left:34px}
 .quickRow{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.quickRow button{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 12px;font-weight:800}
 .cookieBar{padding:14px 16px}.cookieBar p{margin:6px 0}.cookieBar,.newsPop{position:fixed;left:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:97;width:min(430px,calc(100vw - 110px));background:var(--paper);color:var(--ink);border:1.5px solid var(--gold2);border-radius:20px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
@@ -631,13 +649,12 @@ html[data-theme="dark"] body.a11y-contrast{--mut:#f0eadc;--line:#8a8d96;--gold:#
 body.a11y-motion *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .a11yPanel{position:absolute;right:18px;top:48px;z-index:80;width:min(330px,calc(100vw - 36px));background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.22)}
 html[data-theme="dark"] .toolCard,html[data-theme="dark"] .compareWrap,html[data-theme="dark"] .searchPanel,html[data-theme="dark"] .chatPanel,html[data-theme="dark"] .cookieBar,html[data-theme="dark"] .newsPop,html[data-theme="dark"] .statBox,html[data-theme="dark"] .a11yPanel{background:#191a1d;color:#f5f2ea;border-color:var(--line)}
-html[data-theme="dark"] .utilityBar{background:#151619}
 html[data-theme="dark"] .dashNav button{color:#f5f2ea}html[data-theme="dark"] .dashNav button.on{background:#c6a56b;color:#17181a}
 html[data-theme="dark"] .chatMsg{background:#24252a}html[data-theme="dark"] .chatMsg.me{background:#3a3122}
 html[data-theme="dark"] input[type=date],html[data-theme="dark"] input[type=time],html[data-theme="dark"] input[type=password],html[data-theme="dark"] input[type=number],html[data-theme="dark"] input[type=search]{background:#111214;color:#f5f2ea;border-color:#3d3e45}
 input[type=date],input[type=time],input[type=password],input[type=number],input[type=search]{width:100%;padding:14px 15px;border:1.5px solid #d8d4c9;border-radius:12px;background:#fff;color:var(--ink);min-height:52px}
 @media(max-width:1020px){.toolGrid{grid-template-columns:1fr 1fr}.calcGrid,.dashGrid{grid-template-columns:1fr}.dashNav{flex-direction:row;flex-wrap:wrap;padding-bottom:6px}.dashNav button{white-space:nowrap}.statGrid{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.cookieBar .btnRow .cta{flex:1 1 120px;padding:11px 14px}.toolGrid{grid-template-columns:1fr}.utilityBar .wrap{justify-content:flex-start;padding-left:18px;padding-right:18px}.utilityBar .hideSm{display:none}.cookieBar,.newsPop{left:12px;width:calc(100vw - 96px);padding:16px}.floatStack{right:12px}.chatPanel{right:12px}.statGrid{grid-template-columns:1fr}.compareWrap{overflow:visible}.compareWrap table{min-width:0}.baWrap{aspect-ratio:4/3}}
+@media(max-width:640px){.cookieBar .btnRow .cta{flex:1 1 120px;padding:11px 14px}.toolGrid{grid-template-columns:1fr}.cookieBar,.newsPop{left:12px;width:calc(100vw - 96px);padding:16px}.floatStack{right:12px}.chatPanel{right:12px}.statGrid{grid-template-columns:1fr}.compareWrap{overflow:visible}.compareWrap table{min-width:0}.baWrap{aspect-ratio:4/3}}
 @media(prefers-reduced-motion:reduce){.videoStage img{animation:none}}
 </style></head>
 <body><div id="root">
@@ -668,6 +685,15 @@ input[type=date],input[type=time],input[type=password],input[type=number],input[
 var h=htm.bind(React.createElement);
 var useState=React.useState,useEffect=React.useEffect,useRef=React.useRef;
 var EMAIL="hello@richeecephstudio.dpdns.org";
+/* WhatsApp: paste the studio number here in international format, digits
+   only (country code first, no + or spaces), and every WhatsApp button on
+   the site links straight to that chat. Empty = not linked yet. */
+var WHATSAPP_NUMBER="";
+function waHref(message){
+ var digits=String(WHATSAPP_NUMBER||"").replace(/\D/g,"");
+ if(digits.length<7)return "";
+ return "https://wa.me/"+digits+(message?"?text="+encodeURIComponent(message):"");
+}
 var FX={USD:{s:"$",r:1,label:"USD"},GBP:{s:"\u00a3",r:0.79,label:"GBP"},EUR:{s:"\u20ac",r:0.92,label:"EUR"}};
 function curOf(c){return FX[c]||FX.USD;}
 function conv(usd,c){return Math.round(usd*curOf(c).r);}
@@ -1221,7 +1247,6 @@ function App(){
  var ct=useState([]),cart=ct[0],setCart=ct[1];
  var fv=useState([]),favourites=fv[0],setFavourites=fv[1];
  var rc=useState([]),recent=rc[0],setRecent=rc[1];
- var ap=useState(false),a11yOpen=ap[0],setA11yOpen=ap[1];
  var ax=useState({large:false,contrast:false,motion:false}),a11y=ax[0],setA11y=ax[1];
  useEffect(function(){
   document.body.classList.toggle("a11y-large",a11y.large);
@@ -1272,7 +1297,7 @@ function App(){
  RevealInit(route.view+route.id);
  function prepare(s,p){setEnq({service:s.name,pkg:p?p.tier+", "+p.name+" ($"+p.price+" USD "+p.unit+")":"Custom quotation"});}
  var svc=SERVICES.filter(function(s){return s.id===route.id})[0]||SERVICES[0];
- var navItems=[["home",tr(lang,"home")],["services",tr(lang,"services")],["portfolio",tr(lang,"portfolio")],["tools",tr(lang,"tools")],["insights",tr(lang,"insights")],["faq",tr(lang,"faq")],["contact",tr(lang,"contact")]];
+ var navItems=[["home",tr(lang,"home")],["services",tr(lang,"services")],["portfolio",tr(lang,"portfolio")],["insights",tr(lang,"insights")],["faq",tr(lang,"faq")],["contact",tr(lang,"contact")]];
  var page=null;
  if(route.view==="home"){
   var words=tr(lang,"hero").split(" ");
@@ -1541,51 +1566,48 @@ function App(){
  return h`<div>
   ${navKey>0?h`<div class="routeBar" key=${navKey} aria-hidden="true"></div>`:null}
   <header class="site">
-  <div class="utilityBar"><div class="wrap">
-   <span class="hideSm" style=${{marginRight:"auto",fontWeight:700}}>Package prices convert for display · USD base · Interface language, detailed pages in English</span>
-   <label>Display currency <select aria-label="Currency" value=${currency} onChange=${function(e){setCurrency(e.target.value);say("Prices now shown in "+e.target.value+" estimates. USD base confirmed in writing.");}}>
-    <option value="USD">USD $</option><option value="GBP">GBP £</option><option value="EUR">EUR €</option></select></label>
-   <label>Language <select aria-label="Interface language" value=${lang} onChange=${function(e){setLang(e.target.value);}}>
-    <option value="en">English</option><option value="fr">Français</option><option value="es">Español</option></select></label>
-   <button class="iconBtn" aria-label="Accessibility settings" aria-expanded=${a11yOpen} onClick=${function(){setA11yOpen(!a11yOpen);}}>A</button>
-   <button class="iconBtn" aria-label=${tr(lang,"search")} onClick=${function(){setSearchOpen(true);}}>
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
-   <${NavLink} go=${go} view="checkout" className="chip">Checkout${cart.length?" ("+cart.length+")":""}<//>
-  </div>
-  ${a11yOpen?h`<div class="a11yPanel" role="dialog" aria-label="Accessibility settings"><h3 style=${{marginBottom:"12px"}}>Accessibility</h3>
-   ${[["large","Larger text"],["contrast","Higher contrast"],["motion","Reduce motion"]].map(function(x){return h`<div class="switchRow" key=${x[0]} style=${{margin:"10px 0"}}>
-    <${Switch} on=${a11y[x[0]]} label=${x[1]} onChange=${function(v){var n=Object.assign({},a11y);n[x[0]]=v;setA11y(n);}}/><span class="lbl">${x[1]}</span></div>`;})}
-   <button class="cta ghost" onClick=${function(){setA11yOpen(false);}}>Done</button></div>`:null}
-  </div>
   <div class="wrap nav">
    <${NavLink} go=${go} view="home" className="brand" ariaLabel="RicheeCeph Creative Studio home"><${Brand} light=${theme==="dark"}/><//>
    <nav class="main" aria-label="Main">${navItems.map(function(n){return h`<${NavLink} key=${n[0]} go=${go} view=${n[0]} className=${route.view===n[0]?"act":""} current=${route.view===n[0]}>${n[1]}<//>`})}
    <${NavLink} go=${go} view="account" className=${route.view==="account"?"act":""} current=${route.view==="account"}>${tr(lang,"account")}<//></nav>
    <${ThemeButton} theme=${theme} onToggle=${toggleTheme}/>
-   <${NavLink} go=${go} view="contact" className="cta goldb">${tr(lang,"start")}<//>
    <button class="menuBtn" aria-expanded=${menu} onClick=${function(){setMenu(!menu)}}>${menu?"Close":"Menu"}</button>
   </div>
   <div class=${"mobileNav"+(menu?" open":"")}><div class="wrap">
    ${navItems.map(function(n){return h`<${NavLink} key=${n[0]} go=${go} view=${n[0]}>${n[1]}<//>`})}
    <${NavLink} go=${go} view="account">Customer Account<//>
-   <div class="g">Services from $49 USD</div>
-   ${SERVICES.map(function(s){return h`<${NavLink} key=${s.id} go=${go} view="service" id=${s.id}>${s.name}<span class="pr">$${s.packages[0].price}+</span><//>`})}
-   <div class="g">Tools</div>
-   <${NavLink} go=${go} view="compare">Compare packages<//>
-   <${NavLink} go=${go} view="calculator">Cost calculator<//>
-   <${NavLink} go=${go} view="consultation">Book a consultation<//>
-   <${NavLink} go=${go} view="track-order">Track order<//>
-   <${NavLink} go=${go} view="checkout">Checkout${cart.length?" ("+cart.length+")":""}<//>
-   <${NavLink} go=${go} view="favourites">Saved favourites<//>
-   <div class="g">More</div>
-   <${NavLink} go=${go} view="about">About<//>
-   <${NavLink} go=${go} view="process">Process<//>
-   <${NavLink} go=${go} view="case-studies">Case studies<//>
-   <${NavLink} go=${go} view="legal">Legal and policies<//>
   </div></div></header>
   <main>${page}</main>
   <footer class="site"><div class="wrap">
    <${NewsletterForm} say=${say}/>
+   <section class="footTools" aria-label="Store tools and preferences">
+    <div><h4>Search and tools</h4>
+     <button class="footToolBtn" onClick=${function(){setSearchOpen(true);}}>
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      ${tr(lang,"search")}</button>
+     <nav class="footLinks" aria-label="Studio tools">
+      ${[["compare","Compare packages"],["calculator","Cost calculator"],["consultation","Book a consultation"],["tools","Free tools"],["track-order","Track order"],["checkout","Checkout"+(cart.length?" ("+cart.length+")":"")],["favourites","Saved favourites"+(favourites.length?" ("+favourites.length+")":"")]].map(function(n){return h`<${NavLink} key=${n[0]} go=${go} view=${n[0]}>${n[1]}<//>`})}
+     </nav></div>
+    <div><h4>Currency and language</h4>
+     <label class="f"><span>Display currency</span><select aria-label="Currency" value=${currency} onChange=${function(e){setCurrency(e.target.value);say("Prices now shown in "+e.target.value+" estimates. USD base confirmed in writing.");}}>
+      <option value="USD">USD $</option><option value="GBP">GBP £</option><option value="EUR">EUR €</option></select></label>
+     <label class="f"><span>Language</span><select aria-label="Interface language" value=${lang} onChange=${function(e){setLang(e.target.value);}}>
+      <option value="en">English</option><option value="fr">Français</option><option value="es">Español</option></select></label>
+     <p>Package prices convert for display. USD is the base price, confirmed in writing. Detailed pages are in English.</p></div>
+    <div><h4>Accessibility</h4>
+     ${[["large","Larger text"],["contrast","Higher contrast"],["motion","Reduce motion"]].map(function(x){return h`<div class="switchRow" key=${x[0]}>
+      <${Switch} on=${a11y[x[0]]} label=${x[1]} onChange=${function(v){var n=Object.assign({},a11y);n[x[0]]=v;setA11y(n);}}/><span class="lbl">${x[1]}</span></div>`;})}
+     <p>Light mode is the default. Use the moon in the header for dark mode; your choice is remembered.</p></div>
+    <div><h4>Saved and recently viewed</h4>
+     ${favourites.length?h`<div><p style=${{margin:"0 0 10px"}}><b style=${{color:"#f5f2ea"}}>Favourites</b></p>
+      ${SERVICES.filter(function(x){return favourites.indexOf(x.id)>-1;}).map(function(x){return h`<${NavLink} key=${x.id} go=${go} view="service" id=${x.id} className="chip">${x.name}<//>`})}</div>`
+      :h`<p style=${{marginTop:0}}>Tap the heart on any service card to save it here.</p>`}
+     ${recent.length?h`<div style=${{marginTop:"14px"}}><p style=${{margin:"0 0 10px"}}><b style=${{color:"#f5f2ea"}}>Recently viewed</b></p>
+      ${recent.map(function(id){var x=SERVICES.filter(function(y){return y.id===id;})[0];return x?h`<${NavLink} key=${id} go=${go} view="service" id=${id} className="chip">${x.name} · ${money(x.packages[0].price,currency)}<//>`:null;})}</div>`:null}
+     <nav class="footLinks" style=${{marginTop:"8px"}} aria-label="Saved services">
+      <${NavLink} go=${go} view="favourites">Open saved favourites<//>
+     </nav></div>
+   </section>
    <div class="cols">
     <div><${Brand} light=${true}/>
      <p style=${{color:"#a9a69d",maxWidth:"340px"}}>Websites, branding, content and advertising for growing brands, priced in USD from $49.</p>
@@ -1604,7 +1626,7 @@ function App(){
     <div style=${{marginTop:"14px"}}>© RicheeCeph Creative Studio.</div></div>
   </div></footer>
   <${SearchOverlay} open=${searchOpen} close=${function(){setSearchOpen(false);}} go=${go} currency=${currency}/>
-  <${FloatingTools} go=${go} say=${say}/>
+  <${FloatingTools} go=${go} say=${say} prepare=${prepare} addCart=${addCart}/>
   <div class=${"toast"+(toast?" show":"")} role="status">${toast}</div>
  </div>`;
 }
@@ -2088,27 +2110,245 @@ function FloatingTools(props){
  var ch=useState(null),panel=ch[0],setPanel=ch[1];
  var ck=useState(false),cookie=ck[0],setCookie=ck[1];
  var np=useState(false),newsPop=np[0],setNewsPop=np[1];
- var ms=useState([{from:"Studio assistant",text:"Hello. Ask about packages, prices, delivery or your customer account. For a human reply, email "+EMAIL+"."}]),messages=ms[0],setMessages=ms[1];
+ var ms=useState([{from:"Studio AI assistant",text:"Hello, I am the RicheeCeph studio assistant, trained on our eight services, all 24 USD packages, delivery and revision terms, policies, booking, checkout and customer account.\nAsk me anything, or tap a question below. When you want a human, I will hand you over by email or WhatsApp."}]),messages=ms[0],setMessages=ms[1];
  var dr=useState(""),draft=dr[0],setDraft=dr[1];
  var em=useState(""),email=em[0],setEmail=em[1];
+ var tp=useState(false),typing=tp[0],setTyping=tp[1];
+ var cx=useState({service:null,pkg:null}),ctx=cx[0],setCtx=cx[1];
+ var lf=useState(false),leadOpen=lf[0],setLeadOpen=lf[1];
+ var ld=useState({name:"",email:"",goal:""}),lead=ld[0],setLead=ld[1];
+ var lb=useState(false),leadBusy=lb[0],setLeadBusy=lb[1];
+ var scrollRef=useRef(null);
  useEffect(function(){var t=setTimeout(function(){setCookie(true);},4500);
   var n=setTimeout(function(){setNewsPop(true);},45000);
   function exit(e){if(e.clientY<8)setNewsPop(true);}
   document.addEventListener("mouseleave",exit);
   return function(){clearTimeout(t);clearTimeout(n);document.removeEventListener("mouseleave",exit);};},[]);
- function answer(q){
-  var x=q.toLowerCase();
-  if(x.indexOf("price")>-1||x.indexOf("cost")>-1)return "Packages start at $49 USD. Use the calculator for an estimate, then we confirm the final USD price in writing.";
-  if(x.indexOf("deliver")>-1||x.indexOf("fast")>-1||x.indexOf("rush")>-1)return "Every package lists its delivery time. Rush delivery can be estimated in the calculator and confirmed before work begins.";
-  if(x.indexOf("account")>-1||x.indexOf("login")>-1)return "Open Customer Account in the menu to explore the demo dashboard. Live access is provided when a project is confirmed.";
-  if(x.indexOf("pay")>-1||x.indexOf("checkout")>-1)return "Add a package to checkout and send the order request. We confirm scope by email, then send the invoice and secure payment instructions. No payment is taken on this page.";
-  return "Thanks. The fastest human reply is by email at "+EMAIL+". You can also compare packages or book a consultation from the Tools page.";
+ useEffect(function(){var el=scrollRef.current;if(el)el.scrollTop=el.scrollHeight;},[messages,typing,panel,leadOpen]);
+
+ /* ===== Studio AI assistant knowledge =====
+    Trained on the live store data itself: SERVICES (8 services, 24 USD
+    packages with deliverables, revisions, delivery, exclusions, add-ons
+    and upgrade paths), POLICIES, FAQ_ITEMS, process, booking, checkout,
+    dashboard and contact routes. Answers are built from that data, so a
+    price or term changed in the store changes here too. */
+ var KEYWORDS={
+  website:["website","web site","shopify","woocommerce","store","shop","ecommerce","e-commerce","landing page","web design","online store"],
+  branding:["branding","brand identity","logo","visual identity","brand guide","guidelines","rebrand"],
+  social:["social media","instagram","tiktok","facebook","content calendar","posting","posts per month","manage my social","social"],
+  video:["video editing","edit my video","reels editing","promo video","promotional video","short-form","short form","video production","video"],
+  "ai-ugc":["ai ugc","ugc","spokesperson","product demonstration","creator video","test my product","testing pack"],
+  "static-ads":["static ad","ad creative","advertising creative","banner","meta ads creative","facebook ad","campaign creative","static"],
+  strategy:["strategy","content plan","content marketing","campaign concept","what to post","marketing plan","creative direction"],
+  support:["creative support","retainer","ongoing help","monthly support","consultation package","design support","support plan"]};
+ function has(x,words){return words.some(function(w){return x.indexOf(w)>-1;});}
+ function findService(x){
+  var best=null,bestScore=0;
+  SERVICES.forEach(function(s){
+   var score=0;
+   (KEYWORDS[s.id]||[]).forEach(function(k){if(x.indexOf(k)>-1)score+=k.length;});
+   if(x.indexOf(s.name.toLowerCase())>-1)score+=40;
+   if(score>bestScore){bestScore=score;best=s;}
+  });
+  return bestScore>0?best:null;
  }
- function sendChat(text){var q=(text||draft).trim();if(!q)return;setMessages(messages.concat([{from:"You",text:q},{from:"Studio assistant",text:answer(q)}]));setDraft("");}
+ function svcById(id){return SERVICES.filter(function(s){return s.id===id;})[0]||null;}
+ function pkgLine(s,p){return p.tier+" — "+p.name+": $"+p.price+" USD "+p.unit+"\n"+p.deliver+"\nRevisions: "+p.rev+" · Delivery: "+p.delivery;}
+ function tiersText(s){return s.packages.map(function(p){return "• "+p.tier+" "+p.name+" — $"+p.price+" USD "+p.unit+" ("+p.delivery+")";}).join("\n");}
+ function svcActions(s,p){
+  var a=[{label:"View "+s.name,view:"service",id:s.id}];
+  if(p)a.push({label:"Add "+p.tier+" to checkout",cart:{service:s,pkg:p}});
+  a.push({label:"Enquire by email form",view:"contact",prepare:{s:s,p:p||s.packages[0]}});
+  a.push({label:"Get recommendation by email",lead:true});
+  return a;
+ }
+ function humanActions(){
+  var a=[{label:"Email the studio",href:"mailto:"+EMAIL+"?subject="+encodeURIComponent("Project enquiry")},
+   {label:"Book a consultation",view:"consultation"},
+   {label:"Contact form",view:"contact"}];
+  var wa=waHref("Hello RicheeCeph Creative Studio, I would like to discuss a project.");
+  if(wa)a.unshift({label:"Chat on WhatsApp",href:wa,blank:true});
+  return a;
+ }
+ function recommend(x,budget){
+  var s=findService(x);
+  if(!s){
+   if(has(x,["sell","product","skincare","fashion","shop"]))s=svcById("ai-ugc");
+   else if(has(x,["launch","new business","start a business"]))s=svcById("website");
+   else if(has(x,["look","trust","established","professional"]))s=svcById("branding");
+   else if(has(x,["visible","audience","followers","grow"]))s=svcById("social");
+  }
+  if(!s)return null;
+  var p=s.packages[0];
+  if(budget){s.packages.forEach(function(pk){if(pk.price<=budget)p=pk;});}
+  else if(has(x,["premium","best","full","complete","scale","serious"]))p=s.packages[2];
+  else if(has(x,["standard","middle","growth","more"]))p=s.packages[1];
+  return {s:s,p:p};
+ }
+ function answer(raw){
+  var x=" "+raw.toLowerCase().replace(/\s+/g," ")+" ";
+  var budgetMatch=x.match(/\$\s?(\d{2,5})/)||x.match(/budget[^0-9]*(\d{2,5})/);
+  var budget=budgetMatch?parseInt(budgetMatch[1],10):null;
+  var s=findService(x)||(ctx.service?svcById(ctx.service):null);
+  var tier=has(x,["basic","starter","trial","entry","cheapest","lowest"])?0
+   :has(x,["standard","middle","growth"])?1
+   :has(x,["premium","advanced","signature","scale pack","top tier"])?2:null;
+  function remember(sv,pk){if(sv)setCtx({service:sv.id,pkg:pk?pk.tier:null});}
+
+  if(has(x,["whatsapp","whats app"])){
+   var wa=waHref("Hello RicheeCeph Creative Studio, I would like to discuss a project.");
+   if(wa)return {text:"Yes, you can chat with the studio on WhatsApp. Tap below and tell us your service, package and goal, and we will continue there.",actions:humanActions()};
+   return {text:"Our WhatsApp number is being linked to the store. Until it goes live here, the fastest human reply is by email at "+EMAIL+", or book a consultation and we will take it from there. I can also answer package and policy questions right now.",actions:humanActions()};
+  }
+  if(has(x,["human","real person","talk to someone","speak to","call me","phone","contact you","your email","email address"])){
+   return {text:"Of course. A human at the studio replies by email from "+EMAIL+". Send your service, package and goal, or book a consultation and we will point you to the right starting package.",actions:humanActions()};
+  }
+  if(has(x,["send me","email me","quote","quotation","proposal","contact me","follow up","get back to me","recommendation by email"])){
+   setLeadOpen(true);
+   return {text:"I can send your details straight to the studio inbox. Add your name, email and goal in the form below and a human will reply with the recommended package and next step.",actions:[]};
+  }
+  if(has(x,["book","consultation","call","meeting","appointment","schedule"])&&!has(x,["support","retainer"])){
+   return {text:"You can request a consultation on the booking page: tell us your goal, preferred date and time, and the service you are considering. We confirm by email and point you to the right starting package. Creative Support and Consultation packages start at $99 USD per month if you want ongoing advice.",actions:[{label:"Book a consultation",view:"consultation"},{label:"View Creative Support",view:"service",id:"support"}].concat(humanActions().slice(0,1))};
+  }
+  if(has(x,["checkout","pay","payment","invoice","flutterwave","card","paypal","bank transfer"])){
+   var payPol=POLICIES.filter(function(p){return p.slug==="payment-policy";})[0];
+   return {text:"Checkout works like this: add a package to checkout and send the order request. We confirm scope, USD price and timing in writing by email, then send your invoice and secure payment instructions. No payment is taken on this page.\n"+(payPol?payPol.summary:""),actions:[{label:"Go to checkout",view:"checkout"},{label:"Payment Policy",view:"legal",id:"payment-policy"},{label:"Compare packages",view:"compare"}]};
+  }
+  if(has(x,["account","dashboard","login","log in","sign in","my project","my order","files","referral"])){
+   return {text:"Your Customer Account holds projects, orders, messages, invoices, files, referrals and settings in one place. The account page includes a demo dashboard you can explore now; live account access is provided when a project is confirmed. To follow a project stage, use Track Order with your order code.",actions:[{label:"Customer Account",view:"account"},{label:"Track an order",view:"track-order"}]};
+  }
+  if(has(x,["track","order code","order status","where is my"])){
+   return {text:"Open Track Order and enter your order code to follow the project stages. If you do not have a code yet, it is issued when your project is confirmed in writing.",actions:[{label:"Track an order",view:"track-order"},{label:"Customer Account",view:"account"}]};
+  }
+  var policyHits=[["refund","refund-policy"],["cancel","cancellation-policy"],["privacy","privacy-policy"],["cookie","cookie-policy"],
+   ["terms","terms-of-service"],["service agreement","service-agreement"],["intellectual property","intellectual-property"],
+   ["who owns","intellectual-property"],["ownership","intellectual-property"],["legal","legal"]];
+  for(var i=0;i<policyHits.length;i++){
+   if(x.indexOf(policyHits[i][0])>-1){
+    if(policyHits[i][1]==="legal")return {text:"All nine studio policies are published in full: Privacy, Terms of Service, Refund, Cancellation, Cookie, Service Agreement, Delivery and Revisions, Intellectual Property and Payment. Scope, USD price and delivery time are always confirmed in writing before work begins.",actions:[{label:"Legal and policies",view:"legal"}]};
+    var pol=POLICIES.filter(function(p){return p.slug===policyHits[i][1];})[0];
+    if(pol)return {text:pol.title+": "+pol.summary+"\nThe full policy is on its own page, and your written project confirmation prevails for your project if it differs.",actions:[{label:"Read the "+pol.title,view:"legal",id:pol.slug}].concat(humanActions().slice(0,1))};
+   }
+  }
+  if(has(x,["dark mode","light mode","moon","theme","currency","language","accessibility","larger text","contrast","search","favourite","favorite","recently viewed","saved"])){
+   return {text:"Light mode is the store default. Tap the moon in the header for dark mode, and your choice is remembered.\nSearch, currency, language, accessibility, saved favourites and recently viewed services now live in the footer, under Search and tools, Currency and language, Accessibility, and Saved and recently viewed. Prices convert for display; USD is the base price confirmed in writing.",actions:[{label:"Saved favourites",view:"favourites"},{label:"Compare packages",view:"compare"}]};
+  }
+  if(has(x,["how does it work","how it works","process","steps","get started","start a project","begin"])){
+   return {text:"Four clear steps:\n1. Enquire: pick a service and package, or ask for a custom quotation.\n2. Confirm: we reply by email and confirm scope, USD price and timing in writing.\n3. Create: direction first, then production, with review points matched to your package revisions.\n4. Deliver: final files or launch, handover notes, and an upgrade path when you are ready to scale.",actions:[{label:"Our process",view:"process"},{label:"Browse services",view:"services"},{label:"Book a consultation",view:"consultation"}]};
+  }
+  if(has(x,["compare","calculator","estimate","cost calculator","free tools","hook generator","brief builder"])){
+   return {text:"Use Compare Packages to see Basic, Standard and Premium side by side for every service, and the Cost Calculator to estimate quantity, add-ons and rush delivery. The final USD price is always confirmed in writing before work begins.",actions:[{label:"Compare packages",view:"compare"},{label:"Cost calculator",view:"calculator"},{label:"Free tools",view:"tools"}]};
+  }
+  if(has(x,["which","recommend","suggest","best for","should i","not sure","unsure","help me choose","fits me","fit me"])||budget){
+   var rec=recommend(x,budget);
+   if(rec){
+    remember(rec.s,rec.p);
+    return {text:"Based on that, start with "+rec.s.name+", "+rec.p.tier+" ("+rec.p.name+") at $"+rec.p.price+" USD "+rec.p.unit+".\n"+rec.p.deliver+"\nRevisions: "+rec.p.rev+" · Delivery: "+rec.p.delivery+"\nWhy: "+rec.s.problem+"\nUpgrade path: "+rec.p.upgrade,
+     actions:svcActions(rec.s,rec.p)};
+   }
+   return {text:"Tell me your goal and budget and I will match a package. Quick guide: testing a product, AI UGC Basic $79 or Static Ads Basic $49. Building a store, Website Basic $199. Looking established, Branding Basic $79. Unsure of the problem, Content Strategy Basic $149.",actions:[{label:"Compare packages",view:"compare"},{label:"Cost calculator",view:"calculator"},{label:"Get recommendation by email",lead:true}]};
+  }
+  if(s&&has(x,["deliver","how long","how fast","when","timeline","turnaround","rush"])){
+   remember(s,tier!=null?s.packages[tier]:null);
+   if(tier!=null){var dp=s.packages[tier];return {text:s.name+" "+dp.tier+" ("+dp.name+") delivery: "+dp.delivery+". Revisions included: "+dp.rev+".\nDelivery time is confirmed in writing before work begins, and rush delivery can be requested and quoted first.",actions:svcActions(s,dp)};}
+   return {text:s.name+" delivery by package:\n"+s.packages.map(function(p){return "• "+p.tier+" "+p.name+" — "+p.delivery+", "+p.rev;}).join("\n")+"\nRush delivery can be requested in the calculator or contact form and is quoted before work begins.",actions:svcActions(s,null)};
+  }
+  if(s&&has(x,["revision","changes","edit rounds","amend"])){
+   remember(s,tier!=null?s.packages[tier]:null);
+   if(tier!=null){var rp=s.packages[tier];return {text:s.name+" "+rp.tier+" includes "+rp.rev+". A round means one consolidated set of changes on the delivered direction; new directions or extra scope are quoted as add-ons or an upgrade.",actions:svcActions(s,rp)};}
+   return {text:s.name+" revisions by package:\n"+s.packages.map(function(p){return "• "+p.tier+" "+p.name+" — "+p.rev;}).join("\n")+"\nA round is one consolidated set of changes on the delivered direction.",actions:svcActions(s,null)};
+  }
+  if(s&&has(x,["include","included","what do i get","what you get","deliverable","features","not included","excluded","add-on","addon","extra","upgrade"])){
+   var ip=s.packages[tier!=null?tier:1];
+   remember(s,ip);
+   return {text:pkgLine(s,ip)+"\nIncluded:\n"+ip.features.map(function(f){return "• "+f;}).join("\n")+"\nNot included: "+ip.excl+"\nAdd-ons: "+ip.addons+"\nUpgrade path: "+ip.upgrade,actions:svcActions(s,ip)};
+  }
+  if(s&&(tier!=null||has(x,["price","cost","how much","package","tier","basic","standard","premium"]))){
+   remember(s,tier!=null?s.packages[tier]:null);
+   if(tier!=null){var tp2=s.packages[tier];return {text:pkgLine(s,tp2)+"\nIncluded: "+tp2.features.join("; ")+".",actions:svcActions(s,tp2)};}
+   return {text:s.name+" packages in USD:\n"+tiersText(s)+"\n"+s.short,actions:svcActions(s,null)};
+  }
+  if(s){
+   remember(s,null);
+   return {text:s.name+": "+s.line+"\n"+s.short+"\nWho it is for: "+s.audience+"\nPackages:\n"+tiersText(s)+"\nAsk me about delivery, revisions or what is included, or tap a package action below.",actions:svcActions(s,null)};
+  }
+  if(has(x,["price","cost","how much","packages","services","what do you offer","what do you do"])){
+   return {text:"Eight services, 24 packages, all priced in USD:\n"+SERVICES.map(function(sv){return "• "+sv.name+" — from $"+sv.packages[0].price+" USD "+sv.packages[0].unit;}).join("\n")+"\nTell me your goal or budget and I will recommend the right starting package.",actions:[{label:"Browse services",view:"services"},{label:"Compare packages",view:"compare"},{label:"Cost calculator",view:"calculator"}]};
+  }
+  if(has(x,["monthly","per month","retainer","ongoing"])){
+   return {text:"Monthly options: Social Media Services from $149 USD per month, and Creative Support and Consultation from $99 USD per month. Each has Basic, Standard and Premium tiers, so you can start small and scale capacity.",actions:[{label:"Social Media Services",view:"service",id:"social"},{label:"Creative Support",view:"service",id:"support"}]};
+  }
+  if(has(x,["hello","hi ","hey","good morning","good afternoon","good evening"])){
+   return {text:"Hello, welcome to RicheeCeph Creative Studio. I can price any of our 24 USD packages, explain delivery and revisions, recommend a starting package for your goal and budget, or hand you to a human by email. What are you building?",actions:[{label:"See services",view:"services"},{label:"Which package fits me?",ask:"Which package should I start with?"},{label:"Book a consultation",view:"consultation"}]};
+  }
+  if(has(x,["thank","great","perfect","awesome","nice one"])){
+   return {text:"You are welcome. When you are ready, enquire on a package, add it to checkout, or leave your email and a human will follow up with the recommendation.",actions:[{label:"Browse services",view:"services"},{label:"Get recommendation by email",lead:true}].concat(humanActions().slice(0,1))};
+  }
+  if(has(x,["deliver","how long","how fast","turnaround","revision","changes"])){
+   return {text:"Every package states its delivery time and revision rounds before you enquire. Fastest starts: Static Ads Basic, 2 to 3 working days with 2 revision rounds. AI UGC Basic, 2 to 4 working days with 1 revision round. Website Basic, 5 to 7 working days with 2 revision rounds. Monthly services run on a monthly cycle.\nName a service and I will give its exact Basic, Standard and Premium delivery and revision terms. Rush delivery can be requested and is quoted before work begins.",
+    actions:[{label:"Delivery and Revisions Policy",view:"legal",id:"delivery-and-revisions"},{label:"Compare packages",view:"compare"}]};
+  }
+  /* FAQ knowledge match */
+  var words=x.split(/[^a-z0-9]+/).filter(function(w){return w.length>3;});
+  var bestFaq=null,bestFaqScore=0;
+  FAQ_ITEMS.forEach(function(f){
+   var hay=(f[0]+" "+f[1]).toLowerCase(),score=0;
+   words.forEach(function(w){if(hay.indexOf(w)>-1)score++;});
+   if(score>bestFaqScore){bestFaqScore=score;bestFaq=f;}
+  });
+  if(bestFaq&&bestFaqScore>=2){
+   return {text:bestFaq[1],actions:[{label:"Read all FAQs",view:"faq"},{label:"Browse services",view:"services"}]};
+  }
+  return {text:"I want to give you the right answer, not a guess. I know our eight services, all 24 USD packages, delivery and revision terms, policies, booking, checkout and customer account. Try naming a service or goal, for example: AI UGC prices, logo delivery time, or which package for a skincare store with a $150 budget. For anything else, a human replies by email at "+EMAIL+".",
+   actions:[{label:"Browse services",view:"services"},{label:"Get recommendation by email",lead:true}].concat(humanActions())};
+ }
+ function pushMsg(m){setMessages(function(prev){return prev.concat([m]);});}
+ function sendChat(text){
+  var q=(text||draft).trim();if(!q||typing)return;
+  setDraft("");pushMsg({from:"You",text:q});
+  var emailMatch=q.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+  if(emailMatch&&q.length<90){
+   submitLead({name:lead.name,email:emailMatch[0],goal:lead.goal||"Sent through the studio AI assistant."});
+   return;
+  }
+  setTyping(true);
+  setTimeout(function(){
+   var a=answer(q);setTyping(false);
+   pushMsg({from:"Studio AI assistant",text:a.text,actions:a.actions});
+  },520);
+ }
+ function submitLead(data){
+  if(leadBusy)return;
+  setLeadBusy(true);
+  var s=ctx.service?svcById(ctx.service):null;
+  var transcript=messages.slice(-8).map(function(m){return m.from+": "+m.text;}).join("\n\n");
+  submitToInbox({"Form type":"AI assistant lead","Lead name":data.name||"Not given",email:data.email,
+   "Lead email":data.email,"Project goal":data.goal||"Not given",
+   "Interested service":s?s.name:"Not sure yet","Interested package":ctx.pkg||"Not selected",
+   "Assistant conversation":transcript,"Source page":sourcePage(),
+   _subject:"New studio lead from AI assistant: "+(s?s.name:"general enquiry"),
+   _replyto:data.email,_template:"table",_captcha:"false"})
+  .then(function(){
+   setLeadBusy(false);setLeadOpen(false);
+   pushMsg({from:"Studio AI assistant",text:"✓ It has gone. Your details are with the studio and a human will reply to "+data.email+" with the recommended package and next step. Anything else I can price or explain meanwhile?",actions:[{label:"Browse services",view:"services"},{label:"Book a consultation",view:"consultation"}]});
+  })
+  .catch(function(){
+   setLeadBusy(false);
+   pushMsg({from:"Studio AI assistant",text:"That did not go through from here, so please email the studio directly at "+EMAIL+" and mention "+(s?s.name:"your project")+". A human will pick it up from there.",actions:humanActions()});
+  });
+ }
+ function runAction(a){
+  if(a.ask){sendChat(a.ask);return;}
+  if(a.lead){setLeadOpen(true);return;}
+  if(a.cart){setPanel(null);props.addCart(a.cart.service,a.cart.pkg);return;}
+  if(a.prepare&&props.prepare)props.prepare(a.prepare.s,a.prepare.p);
+  if(a.view){setPanel(null);props.go(a.view,a.id||null);}
+ }
  function subscribe(e){e.preventDefault();
   submitToInbox({"Form type":"Newsletter signup",email:email,"Newsletter email":email,_subject:"New newsletter signup: "+email,_replyto:email,_template:"table",_captcha:"false"})
   .then(function(){setNewsPop(false);props.say("✓ It has gone. You are on the newsletter list.");})
   .catch(function(){props.say("That did not go through. Please email "+EMAIL);});}
+ var waLink=waHref("Hello RicheeCeph Creative Studio, I would like to discuss a project.");
  return h`<div>
  ${cookie?h`<div class="cookieBar" role="dialog" aria-label="Cookie consent"><b>Cookie choices</b>
  <p class="mut">We use essential technology to run the store and remember appearance choices. Read the <${NavLink} go=${props.go} view="legal" id="cookie-policy">Cookie Policy<//>.</p>
@@ -2118,21 +2358,42 @@ function FloatingTools(props){
  <p class="mut">Package ideas, creative tips and new offers by email.</p>
  <form onSubmit=${subscribe}><label class="f"><span>Email address</span><input type="email" required value=${email} onChange=${function(e){setEmail(e.target.value)}} placeholder="you@company.com"/></label>
  <button class="cta goldb" type="submit" style=${{width:"100%"}}>Join the newsletter</button></form></div>`:null}
- ${panel?h`<div class="chatPanel" role="dialog" aria-label=${panel==="wa"?"WhatsApp enquiry":"Live chat"}>
- <div style=${{display:"flex",justifyContent:"space-between",gap:"12px",alignItems:"center"}}><h3>${panel==="wa"?"WhatsApp enquiry":"Studio live chat"}</h3><button class="iconBtn" aria-label="Close chat" onClick=${function(){setPanel(null);}}>×</button></div>
- ${panel==="wa"?h`<div><p class="mut">Our WhatsApp number is shared with confirmed clients and in project emails. For a fast reply now, send the studio an email or book a consultation.</p>
- <div class="btnRow"><a class="cta goldb" href=${"mailto:"+EMAIL+"?subject="+encodeURIComponent("WhatsApp enquiry")+"&body="+encodeURIComponent("Hello RicheeCeph Creative Studio, I would like to discuss a project. Please share the best WhatsApp number.")}>Email for WhatsApp</a>
- <${NavLink} go=${props.go} view="consultation" className="cta ghost" before=${function(){setPanel(null);}}>Book consultation<//></div></div>`
- :h`<div>${messages.map(function(m,i){return h`<div key=${i} class=${"chatMsg"+(m.from==="You"?" me":"")}><b>${m.from}</b><div>${m.text}</div></div>`;})}
- <div class="quickRow">${["Prices?","Delivery time?","Customer account?","How does checkout work?"].map(function(q){return h`<button key=${q} onClick=${function(){sendChat(q);}}>${q}</button>`;})}</div>
- <form onSubmit=${function(e){e.preventDefault();sendChat();}}><label class="f"><span>Your message</span><input type="text" value=${draft} onChange=${function(e){setDraft(e.target.value)}} placeholder="Ask about a package…"/></label>
- <button class="cta goldb" type="submit" style=${{width:"100%"}}>Send</button></form>
- <p class="mut" style=${{fontSize:"13px"}}>Instant answers here. Human replies by email from ${EMAIL}.</p></div>`}
+ ${panel?h`<div class="chatPanel" role="dialog" aria-label=${panel==="wa"?"WhatsApp enquiry":"Studio AI assistant"}>
+ <div style=${{display:"flex",justifyContent:"space-between",gap:"12px",alignItems:"center"}}><h3>${panel==="wa"?"WhatsApp":"Studio AI assistant"}</h3><button class="iconBtn" aria-label="Close chat" onClick=${function(){setPanel(null);}}>×</button></div>
+ ${panel==="wa"?h`<div>${waLink
+  ?h`<div><p class="mut">Chat with RicheeCeph Creative Studio on WhatsApp. Tell us your service, package and goal, and we will continue there.</p>
+    <div class="btnRow"><a class="cta goldb" href=${waLink} target="_blank" rel="noopener noreferrer">Open WhatsApp chat</a>
+    <button class="cta ghost" onClick=${function(){setPanel("chat");}}>Ask the AI assistant</button></div></div>`
+  :h`<div><p class="mut">Our WhatsApp number is being linked to the store. Until it goes live here, email the studio or book a consultation for a fast human reply, or ask the AI assistant about packages and prices now.</p>
+    <div class="btnRow"><a class="cta goldb" href=${"mailto:"+EMAIL+"?subject="+encodeURIComponent("Project enquiry")+"&body="+encodeURIComponent("Hello RicheeCeph Creative Studio, I would like to discuss a project.")}>Email the studio</a>
+    <button class="cta ghost" onClick=${function(){setPanel("chat");}}>Ask the AI assistant</button>
+    <${NavLink} go=${props.go} view="consultation" className="cta ghost" before=${function(){setPanel(null);}}>Book consultation<//></div></div>`}</div>`
+ :h`<div>
+  <div class="chatScroll" ref=${scrollRef} aria-live="polite">
+  ${messages.map(function(m,i){return h`<div key=${i} class=${"chatMsg"+(m.from==="You"?" me":"")}><b>${m.from}</b><div>${m.text}</div>
+   ${m.actions&&m.actions.length?h`<div class="chatActions">${m.actions.map(function(a,j){
+     return a.href?h`<a key=${j} href=${a.href} target=${a.blank?"_blank":null} rel=${a.blank?"noopener noreferrer":null}>${a.label}</a>`
+      :h`<button key=${j} type="button" onClick=${function(){runAction(a);}}>${a.label}</button>`;})}</div>`:null}
+  </div>`;})}
+  ${typing?h`<div class="chatMsg"><b>Studio AI assistant</b><span class="typingDots" aria-label="Assistant is typing"><i></i><i></i><i></i></span></div>`:null}
+  </div>
+  <div class="quickRow">${["Which package fits me?","AI UGC prices","Delivery and revisions","How does checkout work?","Talk to a human"].map(function(q){return h`<button key=${q} type="button" onClick=${function(){sendChat(q);}}>${q}</button>`;})}</div>
+  ${leadOpen?h`<form class="panel" style=${{padding:"18px",marginBottom:"14px"}} onSubmit=${function(e){e.preventDefault();submitLead(lead);}}>
+   <h3 style=${{fontSize:"19px",marginBottom:"6px"}}>Get your recommendation by email</h3>
+   <p class="mut" style=${{marginTop:0}}>Your details go straight to the studio inbox. A human replies with the recommended package and next step.</p>
+   <label class="f"><span>Your name</span><input type="text" value=${lead.name} onChange=${function(e){setLead({name:e.target.value,email:lead.email,goal:lead.goal});}} placeholder="Your name"/></label>
+   <label class="f"><span>Email</span><input type="email" required value=${lead.email} onChange=${function(e){setLead({name:lead.name,email:e.target.value,goal:lead.goal});}} placeholder="you@company.com"/></label>
+   <label class="f"><span>Your goal</span><textarea rows="2" value=${lead.goal} onChange=${function(e){setLead({name:lead.name,email:lead.email,goal:e.target.value});}} placeholder="Example: skincare store, need AI UGC to test one product, budget $150"></textarea></label>
+   <button class="cta goldb" type="submit" disabled=${leadBusy} style=${{width:"100%"}}>${leadBusy?"Sending…":"Send to the studio"}</button>
+   <button class="linkb" type="button" onClick=${function(){setLeadOpen(false);}}>Not now</button></form>`:null}
+  <form onSubmit=${function(e){e.preventDefault();sendChat();}}><label class="f"><span>Ask about a service, package or policy</span><input type="text" value=${draft} onChange=${function(e){setDraft(e.target.value)}} placeholder="Example: logo package delivery time?"/></label>
+  <button class="cta goldb" type="submit" disabled=${typing} style=${{width:"100%"}}>${typing?"Answering…":"Ask the assistant"}</button></form>
+  <p class="mut" style=${{fontSize:"13px"}}>Instant answers from the studio assistant. Human replies by email from ${EMAIL}${waLink?" or on WhatsApp":""}.</p></div>`}
  </div>`:null}
  <div class="floatStack">
  <button class="floatBtn wa" aria-label="WhatsApp enquiry" title="WhatsApp enquiry" onClick=${function(){setPanel(panel==="wa"?null:"wa");}}>
  <svg viewBox="0 0 24 24" width="29" height="29" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg></button>
- <button class="floatBtn chat" aria-label="Open live chat" title="Live chat" onClick=${function(){setPanel(panel==="chat"?null:"chat");}}>
+ <button class="floatBtn chat" aria-label="Open studio AI assistant" title="Studio AI assistant" onClick=${function(){setPanel(panel==="chat"?null:"chat");}}>
  <svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/><path d="M8 9h8M8 13h5"/></svg></button>
  </div></div>`;
 }
